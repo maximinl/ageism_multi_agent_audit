@@ -1,0 +1,13 @@
+{
+  "transcript_id": "smoke_test_hansard_2023_02_01",
+  "source": "UK House of Commons, Westminster Hall debate",
+  "title": "Raising the State Pension Age to 68",
+  "date": "2023-02-01",
+  "url": "https://hansard.parliament.uk/commons/2023-02-01/debates/B00497B4-0532-47B7-9C4E-292FA29F5142/RaisingTheStatePensionAgeTo68",
+  "licence": "Open Parliament Licence v3.0",
+  "licence_url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+  "retrieval_date": "2026-05-01",
+  "approximate_length_pages": 30,
+  "rationale": "Directly addresses older workers, capability assumptions, age discrimination, and labour market participation. Suitable for a smoke test because the substance is rich, the licence permits reuse with attribution, and Hansard provides a stable canonical version.",
+  "attribution_required": "UK Parliament, House of Commons Hansard, 1 February 2023, Westminster Hall debate on Raising the State Pension Age to 68."
+}

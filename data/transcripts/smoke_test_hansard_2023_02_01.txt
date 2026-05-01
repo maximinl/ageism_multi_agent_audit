@@ -1,0 +1,15 @@
+PLACEHOLDER. The actual transcript text is not committed to this repository.
+
+Run `make fetch` and follow the printed instructions to populate this file
+with the verbatim text of the UK House of Commons Westminster Hall debate,
+"Raising the State Pension Age to 68", 1 February 2023.
+
+Source URL:
+https://hansard.parliament.uk/commons/2023-02-01/debates/B00497B4-0532-47B7-9C4E-292FA29F5142/RaisingTheStatePensionAgeTo68
+
+Licence: Open Parliament Licence v3.0. When citing, attribute as:
+"UK Parliament, House of Commons Hansard, 1 February 2023, Westminster Hall
+debate on Raising the State Pension Age to 68."
+
+Once you replace this placeholder with the real text, the smoke test runner
+will pick it up automatically.

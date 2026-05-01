@@ -1,0 +1,7 @@
+{
+  "transcript_id": "smoke_test_hansard_2023_02_01",
+  "coder": "human",
+  "status": "TBD",
+  "notes": "Awaiting human qualitative researcher coding. Do not generate, simulate, or mock these codes. When filled in, set status to 'complete' and populate the codes array using the schema below. Each code object must include: quote (verbatim), dimension (1 to 5), level_2_form (Disrupting or Maintenance), level_3_mechanism (A1, A2, B1, B2, B3, B4, or B5), rationale, stakeholder.",
+  "codes": []
+}
