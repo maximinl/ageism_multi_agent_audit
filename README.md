@@ -56,6 +56,17 @@ The framework guided agents and the human coder share one institutional work cod
 
 The full scheme text is held verbatim in `src/ageism_audit/prompts/coding_scheme.py` and is sent to agents without paraphrase.
 
+## Documentation
+
+For a write up suitable as the basis of a paper's methods section see
+[`docs/methods.md`](docs/methods.md). Definitions of the technical terms used
+in the methods document and in the codebase live in
+[`docs/glossary.md`](docs/glossary.md). Both files are auto generated from the
+code (the structured constants in `src/ageism_audit/prompts/coding_scheme.py`,
+the agent specs in `prompts/inductive.py` and `prompts/framework.py`, and the
+`RunConfig` in `src/ageism_audit/config.py`) by running `make docs`. Run
+`make docs-check` in CI to fail loudly if the on disk docs drift from the code.
+
 ## Quick start
 
 ### 1. Install uv

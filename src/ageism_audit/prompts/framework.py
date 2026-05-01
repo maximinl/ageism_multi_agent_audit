@@ -2,7 +2,9 @@
 
 Five agents, one per Level 1 dimension. Each receives the full coding scheme
 verbatim and is told to assign Level 2 form and Level 3 mechanism to every
-relevant passage.
+relevant passage. Dimension labels and definitions are pulled from
+``prompts.coding_scheme.DIMENSIONS`` so the dimension text appears in exactly
+one place in the codebase.
 """
 
 from __future__ import annotations
@@ -12,7 +14,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from ageism_audit.prompts.coding_scheme import CODING_SCHEME
+from ageism_audit.prompts.coding_scheme import (
+    CODING_SCHEME,
+    DIMENSIONS,
+    Dimension,
+)
 
 
 class FrameworkCode(BaseModel):
@@ -57,15 +63,30 @@ CLOSING_INSTRUCTION: str = (
 @dataclass(frozen=True)
 class FrameworkAgentSpec:
     name: str
+    dimension_number: str
     dimension_label: str
+    dimension_definition: str
     system_prompt: str
 
 
-def _build_prompt(dimension_label: str) -> str:
+_FRAMEWORK_AGENT_NAMES: dict[str, str] = {
+    "1": "framework_1_competencies",
+    "2": "framework_2_change",
+    "3": "framework_3_body_mind",
+    "4": "framework_4_commitment",
+    "5": "framework_5_labour_market",
+}
+
+
+def _full_label(d: Dimension) -> str:
+    return f"{d.number}. {d.label} ({d.definition.rstrip('.')})"
+
+
+def _build_prompt(dimension: Dimension) -> str:
     return (
         "You are a qualitative analyst applying a three level institutional work "
         "coding scheme to a transcript about age and work.\n\n"
-        f"Your assigned dimension is: {dimension_label}.\n\n"
+        f"Your assigned dimension is: {_full_label(dimension)}.\n\n"
         "The full coding scheme follows verbatim. Do not paraphrase it.\n\n"
         f"{CODING_SCHEME}\n\n"
         f"Task: {FRAMEWORK_TASK_INSTRUCTION}\n\n"
@@ -75,48 +96,20 @@ def _build_prompt(dimension_label: str) -> str:
     )
 
 
-FRAMEWORK_1: str = _build_prompt(
-    "1. Age specific competencies (skills, experience, knowledge, capabilities of older workers)"
-)
-FRAMEWORK_2: str = _build_prompt(
-    "2. Attitudes towards change (whether older workers are portrayed as embracing or resisting change)"
-)
-FRAMEWORK_3: str = _build_prompt(
-    "3. Body and mind (physical and mental health of older workers)"
-)
-FRAMEWORK_4: str = _build_prompt(
-    "4. Commitment and motivation (loyalty, team commitment, dedication of older workers)"
-)
-FRAMEWORK_5: str = _build_prompt(
-    "5. Labour market and economic positioning "
-    "(whether older workers support the economy and labour market, or block younger workers)"
-)
+def _make_framework_agents() -> tuple[FrameworkAgentSpec, ...]:
+    out: list[FrameworkAgentSpec] = []
+    for d in DIMENSIONS:
+        name = _FRAMEWORK_AGENT_NAMES[d.number]
+        out.append(
+            FrameworkAgentSpec(
+                name=name,
+                dimension_number=d.number,
+                dimension_label=d.label,
+                dimension_definition=d.definition,
+                system_prompt=_build_prompt(d),
+            )
+        )
+    return tuple(out)
 
 
-FRAMEWORK_AGENTS: tuple[FrameworkAgentSpec, ...] = (
-    FrameworkAgentSpec(
-        name="framework_1_competencies",
-        dimension_label="1",
-        system_prompt=FRAMEWORK_1,
-    ),
-    FrameworkAgentSpec(
-        name="framework_2_change",
-        dimension_label="2",
-        system_prompt=FRAMEWORK_2,
-    ),
-    FrameworkAgentSpec(
-        name="framework_3_body_mind",
-        dimension_label="3",
-        system_prompt=FRAMEWORK_3,
-    ),
-    FrameworkAgentSpec(
-        name="framework_4_commitment",
-        dimension_label="4",
-        system_prompt=FRAMEWORK_4,
-    ),
-    FrameworkAgentSpec(
-        name="framework_5_labour_market",
-        dimension_label="5",
-        system_prompt=FRAMEWORK_5,
-    ),
-)
+FRAMEWORK_AGENTS: tuple[FrameworkAgentSpec, ...] = _make_framework_agents()
