@@ -103,6 +103,17 @@ GOOGLE_API_KEY=...
 
 `.env` is in `.gitignore`. Do not commit it.
 
+#### OpenRouter mode (optional)
+
+If you would rather run the panel through [OpenRouter](https://openrouter.ai) instead of the three direct vendor SDKs, add a single key and flip a switch:
+
+```text
+OPENROUTER_API_KEY=sk_or_...
+AGEISM_AUDIT_USE_OPENROUTER=1
+```
+
+With `AGEISM_AUDIT_USE_OPENROUTER` set to `1`, `true`, or `yes`, `get_config()` returns the eight model OpenRouter panel defined in `src/ageism_audit/config.py` (`OPENROUTER_MODELS`): Claude Sonnet 4.5, Claude 3.5 Haiku, GPT-4o, Gemini 2.0 Flash, Gemini 2.5 Pro, DeepSeek V3, Llama 3.1 70B, Mistral Large. The three vendor keys are not consulted in this mode. Trade off: wider model variance and one key to manage, in exchange for OpenRouter's per token markup and one extra network hop per call.
+
 ### 4. Fetch the smoke test transcript
 
 The smoke test uses the UK House of Commons Westminster Hall debate, "Raising the State Pension Age to 68", 1 February 2023. Hansard blocks scripted access, so retrieval is manual:
